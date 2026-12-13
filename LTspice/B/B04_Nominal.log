@@ -1,0 +1,108 @@
+LTspice 24.1.5 for Windows
+Circuit: B04_Nominal.net
+Start Time: Tue Nov 10 21:10:29 2026
+    --- Expanded Netlist ---
+.temp 27
+
+.options reltol=1e-05 abstol=1e-12 vntol=1e-06 plotwinsize=0
+
+VCC vcc 0 DC=5
+Q1 vcc b stage 0 LabBD135 
+Q2 0 b stage 0 LabBD136 
+R2 b 0 R=1000
+COUT stage out CAPACITANCE=9.999999999999999e-05
+RL out 0 R=100
+VREFC ref_c 0 SINE=(0,1,1000,0,0,90)
+VIN in 0 SINE=(0,1,1000)
+CIN b in CAPACITANCE=9.999999999999999e-05
+R1 vcc b R=1000
+VREFS ref_s 0 SINE=(0,1,1000)
+.model LabBD135 NPN(IS=4.815e-14 ISE=1.389e-14 ISC=1.295e-13 XTI=3 BF=124.2 BR=13.26 IKF=1.6 IKR=0.29 XTB=1.5 VAF=222 VAR=81.4 VJE=0.7313 VJC=0.5642 RE=0.165 RC=0.096 RB=0.5 CJE=1.243e-10 CJC=3.04e-11 XCJC=0.15 FC=0.9359 NF=0.9897 NR=0.9895 NE=1.6 NC=1.183 MJE=0.3476 MJC=0.4371 TF=6.478000000000001e-10 TR=0.001 ITF=3.35 VTF=2.648 XTF=29 EG=1.11)
+.model LabBD136 PNP(IS=7.401e-14 ISE=4.104e-16 ISC=1.29e-14 XTI=3 BF=336.5 BR=13.91 IKF=0.1689 IKR=0.09888 XTB=1.5 VAF=224.7 VAR=30 VJE=0.69 VJC=0.6431 RE=0.208 RC=0.05526 RB=0.5 CJE=1.0659999999999999e-10 CJC=5.2340000000000004e-11 XCJC=0.44 FC=0.99 NF=0.9938 NR=0.9913 NE=1.054 NC=1.1 MJE=0.3676 MJC=0.4436 TF=2.578e-10 TR=9.999999999999999e-26 ITF=1.304 VTF=2.366 XTF=13.56 EG=1.11)
+
+* .four
+.four 1000 10 5 v(out)
+.end
+
+Options: reltol=1e-5 abstol=1p vntol=1u  plotwinsize=0
+solver = Normal
+Maximum thread count: 20
+tnom = 27
+temp = 27
+method = trap
+reltol = 1e-05
+Direct Newton iteration for .op point succeeded.
+Total elapsed time: 0.842 seconds.
+
+Files loaded:
+B04_Nominal.net
+standard.bjt
+
+Measurement "pdc" FAIL'ed
+Measurement "pdrive" FAIL'ed
+Measurement "pload" FAIL'ed
+Measurement "eta_pct" FAIL'ed
+Measurement "vrms" FAIL'ed
+Measurement "vout_max" FAIL'ed
+Measurement "vout_min" FAIL'ed
+Measurement "vout_pp" FAIL'ed
+Measurement "vstage_avg" FAIL'ed
+Measurement "vce_n_min" FAIL'ed
+Measurement "ic_n_min" FAIL'ed
+Measurement "ic_n_max" FAIL'ed
+Measurement "ic_n_avg" FAIL'ed
+Measurement "vec_p_min" FAIL'ed
+Measurement "ic_p_min" FAIL'ed
+Measurement "ic_p_max" FAIL'ed
+Measurement "vin1_s" FAIL'ed
+Measurement "vin1_c" FAIL'ed
+Measurement "vo1_s" FAIL'ed
+Measurement "vo1_c" FAIL'ed
+Measurement "ii1_s" FAIL'ed
+Measurement "ii1_c" FAIL'ed
+Measurement "vin1_mag" FAIL'ed
+Measurement "vo1_mag" FAIL'ed
+Measurement "ii1_mag" FAIL'ed
+Measurement "zin1_mag" FAIL'ed
+Measurement "av1_mag" FAIL'ed
+Measurement "theta_n" FAIL'ed
+Measurement "theta_p" FAIL'ed
+Measurement "theta_overlap" FAIL'ed
+Measurement "theta_dead" FAIL'ed
+Measurement "in_p0" FAIL'ed
+Measurement "in_p1" FAIL'ed
+Measurement "in_p2" FAIL'ed
+Measurement "din_p" FAIL'ed
+Measurement "out_p0" FAIL'ed
+Measurement "out_p1" FAIL'ed
+Measurement "out_p2" FAIL'ed
+Measurement "dout_p" FAIL'ed
+Measurement "g_p" FAIL'ed
+Measurement "in_n0" FAIL'ed
+Measurement "in_n1" FAIL'ed
+Measurement "in_n2" FAIL'ed
+Measurement "din_n" FAIL'ed
+Measurement "out_n0" FAIL'ed
+Measurement "out_n1" FAIL'ed
+Measurement "out_n2" FAIL'ed
+Measurement "dout_n" FAIL'ed
+Measurement "g_n" FAIL'ed
+Fourier components of  V(out)
+N-Period=5
+DC component:2.16484e-07
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+03	 2.600e-01	 1.000e+00	   89.51°	    0.00°
+    2   	 2.000e+03	 6.370e-05	 2.450e-04	  176.76°	   87.25°
+    3   	 3.000e+03	 1.137e-01	 4.373e-01	  -91.41°	 -180.92°
+    4   	 4.000e+03	 9.305e-05	 3.580e-04	   -2.58°	  -92.09°
+    5   	 5.000e+03	 3.383e-03	 1.301e-02	  -89.97°	 -179.48°
+    6   	 6.000e+03	 1.538e-06	 5.916e-06	   -5.38°	  -94.89°
+    7   	 7.000e+03	 1.373e-02	 5.281e-02	   86.91°	   -2.60°
+    8   	 8.000e+03	 3.477e-05	 1.337e-04	  176.01°	   86.50°
+    9   	 9.000e+03	 5.506e-03	 2.118e-02	   86.51°	   -3.00°
+   10   	 1.000e+04	 1.505e-05	 5.788e-05	  175.07°	   85.56°
+Partial Harmonic Distortion: 44.117878%
+Total Harmonic Distortion:   44.143190%
+

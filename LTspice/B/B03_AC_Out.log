@@ -1,0 +1,62 @@
+LTspice 24.1.5 for Windows
+Circuit: B03_AC_Out.net
+Start Time: Tue Nov 10 21:01:54 2026
+    --- Expanded Netlist ---
+.temp 27
+
+.options reltol=1e-05 abstol=1e-12 vntol=1e-06 MEASCPLXFMT=polar
+
+VCC vcc 0 DC=5
+Q1 vcc b stage 0 LabBD135 
+Q2 0 b stage 0 LabBD136 
+R2 b 0 R=1000
+COUT stage out CAPACITANCE=9.999999999999999e-05
+VIN in 0 DC=0
+CIN b in CAPACITANCE=9.999999999999999e-05
+R1 vcc b R=1000
+RREF out 0 R=1000000000
+ITEST 0 out DC=0 AC=(1)
+.model LabBD135 NPN(IS=4.815e-14 ISE=1.389e-14 ISC=1.295e-13 XTI=3 BF=124.2 BR=13.26 IKF=1.6 IKR=0.29 XTB=1.5 VAF=222 VAR=81.4 VJE=0.7313 VJC=0.5642 RE=0.165 RC=0.096 RB=0.5 CJE=1.243e-10 CJC=3.04e-11 XCJC=0.15 FC=0.9359 NF=0.9897 NR=0.9895 NE=1.6 NC=1.183 MJE=0.3476 MJC=0.4371 TF=6.478000000000001e-10 TR=0.001 ITF=3.35 VTF=2.648 XTF=29 EG=1.11)
+.model LabBD136 PNP(IS=7.401e-14 ISE=4.104e-16 ISC=1.29e-14 XTI=3 BF=336.5 BR=13.91 IKF=0.1689 IKR=0.09888 XTB=1.5 VAF=224.7 VAR=30 VJE=0.69 VJC=0.6431 RE=0.208 RC=0.05526 RB=0.5 CJE=1.0659999999999999e-10 CJC=5.2340000000000004e-11 XCJC=0.44 FC=0.99 NF=0.9938 NR=0.9913 NE=1.054 NC=1.1 MJE=0.3676 MJC=0.4436 TF=2.578e-10 TR=9.999999999999999e-26 ITF=1.304 VTF=2.366 XTF=13.56 EG=1.11)
+
+.end
+
+Options: reltol=1e-5 abstol=1p vntol=1u  meascplxfmt=cartesian
+solver = Normal
+Maximum thread count: 20
+tnom = 27
+temp = 27
+method = trap
+reltol = 1e-05
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+Gmin = 1.07374
+Gmin = 0.115292
+Gmin = 0.0123794
+Gmin = 0.00132923
+Gmin = 0.000142725
+Gmin = 1.5325e-05
+Gmin = 1.6455e-06
+Gmin = 1.76685e-07
+Gmin = 1.89714e-08
+Gmin = 2.03704e-09
+Gmin = 2.18725e-10
+Gmin = 2.34854e-11
+Gmin = 2.52173e-12
+Gmin = 2.70769e-13
+Gmin = 0
+Gmin stepping succeeded in finding the operating point.
+
+Total elapsed time: 0.085 seconds.
+
+Files loaded:
+B03_AC_Out.net
+standard.bjt
+
+zout_1k_mag: mag(V(out)/I(ITEST))=(689257.832052,0) at 1000
+zout_1k_re: re(V(out)/I(ITEST))=(478.809205687,0) at 1000
+zout_1k_im: im(V(out)/I(ITEST))=(-689257.665744,0) at 1000
+zstage_1k_mag: mag(V(stage)/I(ITEST))=(689256.240503,0) at 1000
+zstage_1k_re: re(V(stage)/I(ITEST))=(478.8081087,0) at 1000
+zstage_1k_im: im(V(stage)/I(ITEST))=(-689256.074196,0) at 1000

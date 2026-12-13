@@ -1,0 +1,85 @@
+LTspice 24.1.5 for Windows
+Circuit: B05_Rout_Driven.net
+Start Time: Tue Nov 10 21:12:34 2026
+    --- Expanded Netlist ---
+.temp 27
+
+.options reltol=1e-05 abstol=1e-12 vntol=1e-06 plotwinsize=0
+
+VCC vcc 0 DC=5
+Q1 vcc b stage 0 LabBD135 
+Q2 0 b stage 0 LabBD136 
+R2 b 0 R=1000
+COUT stage out CAPACITANCE=9.999999999999999e-05
+RL out 0 R=95
+Q2_hi 0 b_hi stage_hi 0 LabBD136 
+R2_hi b_hi 0 R=1000
+COUT_hi stage_hi out_hi CAPACITANCE=9.999999999999999e-05
+VREFC ref_c 0 SINE=(0,1,1000,0,0,90)
+VIN in 0 SINE=(0,1,1000)
+CIN b in CAPACITANCE=9.999999999999999e-05
+R1 vcc b R=1000
+VCC_hi vcc_hi 0 DC=5
+VIN_hi in_hi 0 SINE=(0,1,1000)
+CIN_hi b_hi in_hi CAPACITANCE=9.999999999999999e-05
+R1_hi vcc_hi b_hi R=1000
+Q1_hi vcc_hi b_hi stage_hi 0 LabBD135 
+RL_hi out_hi 0 R=105
+VREFS ref_s 0 SINE=(0,1,1000)
+.model LabBD135 NPN(IS=4.815e-14 ISE=1.389e-14 ISC=1.295e-13 XTI=3 BF=124.2 BR=13.26 IKF=1.6 IKR=0.29 XTB=1.5 VAF=222 VAR=81.4 VJE=0.7313 VJC=0.5642 RE=0.165 RC=0.096 RB=0.5 CJE=1.243e-10 CJC=3.04e-11 XCJC=0.15 FC=0.9359 NF=0.9897 NR=0.9895 NE=1.6 NC=1.183 MJE=0.3476 MJC=0.4371 TF=6.478000000000001e-10 TR=0.001 ITF=3.35 VTF=2.648 XTF=29 EG=1.11)
+.model LabBD136 PNP(IS=7.401e-14 ISE=4.104e-16 ISC=1.29e-14 XTI=3 BF=336.5 BR=13.91 IKF=0.1689 IKR=0.09888 XTB=1.5 VAF=224.7 VAR=30 VJE=0.69 VJC=0.6431 RE=0.208 RC=0.05526 RB=0.5 CJE=1.0659999999999999e-10 CJC=5.2340000000000004e-11 XCJC=0.44 FC=0.99 NF=0.9938 NR=0.9913 NE=1.054 NC=1.1 MJE=0.3676 MJC=0.4436 TF=2.578e-10 TR=9.999999999999999e-26 ITF=1.304 VTF=2.366 XTF=13.56 EG=1.11)
+
+.end
+
+Options: reltol=1e-5 abstol=1p vntol=1u  plotwinsize=0
+solver = Normal
+Maximum thread count: 20
+tnom = 27
+temp = 27
+method = trap
+reltol = 1e-05
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+Gmin = 1.07374
+Gmin = 0.115292
+Gmin = 0.0123794
+Gmin = 0.00132923
+Gmin = 0.000142725
+Gmin = 1.5325e-05
+Gmin = 1.6455e-06
+Gmin = 1.76685e-07
+Gmin = 1.89714e-08
+Gmin = 2.03704e-09
+Gmin = 2.18725e-10
+Gmin = 2.34854e-11
+Gmin = 2.52173e-12
+Gmin = 2.70769e-13
+Gmin = 0
+Gmin stepping failed
+
+Starting source stepping with srcstepmethod=0
+Source Step = 3.0303%
+Source Step = 33.3333%
+Source Step = 63.6364%
+Source Step = 93.9394%
+Source stepping succeeded in finding the operating point.
+
+Total elapsed time: 1.291 seconds.
+
+Files loaded:
+B05_Rout_Driven.net
+standard.bjt
+
+Measurement "vl_s" FAIL'ed
+Measurement "vl_c" FAIL'ed
+Measurement "vh_s" FAIL'ed
+Measurement "vh_c" FAIL'ed
+Measurement "dvs" FAIL'ed
+Measurement "dvc" FAIL'ed
+Measurement "dis" FAIL'ed
+Measurement "dic" FAIL'ed
+Measurement "den_i" FAIL'ed
+Measurement "rout_re" FAIL'ed
+Measurement "rout_im" FAIL'ed
+Measurement "rout_mag" FAIL'ed

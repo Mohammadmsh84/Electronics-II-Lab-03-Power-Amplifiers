@@ -1,0 +1,25 @@
+Lab3 class B: supply 5V, f 1kHz, source peak 3.08V, Rs 1e-06ohm
+VCC vcc 0 5
+VIN source 0 DC 0 AC 1 SIN(0 3.08 1k)
+RS source in 1e-06
+CI in b 100u
+CO stage out 100u
+RL out 0 100
+R1 vcc b 1k
+R2 b 0 1k
+QN vcc b stage LabBD135
+QP 0 b stage LabBD136
+.model LabBD135 NPN(IS=4.815e-14 ISE=1.389e-14 ISC=1.295e-13 XTI=3 BF=124.2 BR=13.26 IKF=1.6 IKR=.29
++XTB=1.5 VAF=222 VAR=81.4 VJE=.7313 VJC=.5642 RE=.165 RC=.096 RB=.5 CJE=124.3p CJC=30.4p XCJC=.15
++FC=.9359 NF=.9897 NR=.9895 NE=1.6 NC=1.183 MJE=.3476 MJC=.4371 TF=.6478n TR=1m ITF=3.35 VTF=2.648 XTF=29
++EG=1.11)
+.model LabBD136 PNP(IS=7.401e-14 ISE=4.104e-16 ISC=1.290e-14 XTI=3 BF=336.5 BR=13.91 IKF=.1689
++IKR=.09888 XTB=1.5 VAF=224.7 VAR=30 VJE=.690 VJC=.6431 RE=.208 RC=.05526 RB=.5 CJE=106.6p CJC=52.34p
++XCJC=.44 FC=.99 NF=.9938 NR=.9913 NE=1.054 NC=1.1 MJE=.3676 MJC=.4436 TF=.2578n TR=1e-25 ITF=1.304
++VTF=2.366 XTF=13.56 EG=1.11)
+.temp 27
+.options reltol=1e-5 abstol=1p vntol=1u
+.save v(in) v(b) v(stage) v(out) i(VCC) i(VIN) @QN[ic] @QN[ib] @QN[ie] @QP[ic] @QP[ib] @QP[ie]
+.op
+.tran 2u 401m 394m 2u
+.end

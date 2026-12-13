@@ -1,0 +1,120 @@
+LTspice 24.1.5 for Windows
+Circuit: AB07_Swing_Limit.net
+Start Time: Tue Nov 10 20:39:39 2026
+    --- Expanded Netlist ---
+.temp 27
+
+.options reltol=1e-05 abstol=1e-12 vntol=1e-06 plotwinsize=0
+
+VCC vcc 0 DC=5
+Q1 vcc bn en 0 LabBD135 
+R2 bp 0 R=220
+R3 en stage R=10
+R4 stage ep R=10
+Q2 0 bp ep 0 LabBD136 
+COUT stage out CAPACITANCE=9.999999999999999e-05
+RL out 0 R=100
+VREFC ref_c 0 SINE=(0,1,1000,0,0,90)
+VIN in 0 SINE=(0,1.57,1000)
+CIN b in CAPACITANCE=9.999999999999999e-05
+R1 vcc bn R=220
+D1 bn b Lab1N4148 
+D2 b bp Lab1N4148 
+VREFS ref_s 0 SINE=(0,1,1000)
+.model Lab1N4148 D(IS=2.52e-09 RS=0.568 N=1.752 CJO=4e-12 M=0.4 TT=2e-08)
+.model LabBD135 NPN(IS=4.815e-14 ISE=1.389e-14 ISC=1.295e-13 XTI=3 BF=124.2 BR=13.26 IKF=1.6 IKR=0.29 XTB=1.5 VAF=222 VAR=81.4 VJE=0.7313 VJC=0.5642 RE=0.165 RC=0.096 RB=0.5 CJE=1.243e-10 CJC=3.04e-11 XCJC=0.15 FC=0.9359 NF=0.9897 NR=0.9895 NE=1.6 NC=1.183 MJE=0.3476 MJC=0.4371 TF=6.478000000000001e-10 TR=0.001 ITF=3.35 VTF=2.648 XTF=29 EG=1.11)
+.model LabBD136 PNP(IS=7.401e-14 ISE=4.104e-16 ISC=1.29e-14 XTI=3 BF=336.5 BR=13.91 IKF=0.1689 IKR=0.09888 XTB=1.5 VAF=224.7 VAR=30 VJE=0.69 VJC=0.6431 RE=0.208 RC=0.05526 RB=0.5 CJE=1.0659999999999999e-10 CJC=5.2340000000000004e-11 XCJC=0.44 FC=0.99 NF=0.9938 NR=0.9913 NE=1.054 NC=1.1 MJE=0.3676 MJC=0.4436 TF=2.578e-10 TR=9.999999999999999e-26 ITF=1.304 VTF=2.366 XTF=13.56 EG=1.11)
+
+* .four
+.four 1000 10 5 v(out)
+.end
+
+Options: reltol=1e-5 abstol=1p vntol=1u  plotwinsize=0
+solver = Normal
+Maximum thread count: 20
+tnom = 27
+temp = 27
+method = trap
+reltol = 1e-05
+Direct Newton iteration for .op point succeeded.
+Total elapsed time: 0.998 seconds.
+
+Files loaded:
+AB07_Swing_Limit.net
+standard.dio
+standard.bjt
+
+Measurement "pdc" FAIL'ed
+Measurement "pdrive" FAIL'ed
+Measurement "pload" FAIL'ed
+Measurement "eta_pct" FAIL'ed
+Measurement "vrms" FAIL'ed
+Measurement "vout_max" FAIL'ed
+Measurement "vout_min" FAIL'ed
+Measurement "vout_pp" FAIL'ed
+Measurement "vstage_avg" FAIL'ed
+Measurement "vce_n_min" FAIL'ed
+Measurement "ic_n_min" FAIL'ed
+Measurement "ic_n_max" FAIL'ed
+Measurement "ic_n_avg" FAIL'ed
+Measurement "vec_p_min" FAIL'ed
+Measurement "ic_p_min" FAIL'ed
+Measurement "ic_p_max" FAIL'ed
+Measurement "id1_min" FAIL'ed
+Measurement "id2_min" FAIL'ed
+Measurement "vr3_min" FAIL'ed
+Measurement "vr3_max" FAIL'ed
+Measurement "vr4_min" FAIL'ed
+Measurement "vr4_max" FAIL'ed
+Measurement "vin1_s" FAIL'ed
+Measurement "vin1_c" FAIL'ed
+Measurement "vo1_s" FAIL'ed
+Measurement "vo1_c" FAIL'ed
+Measurement "ii1_s" FAIL'ed
+Measurement "ii1_c" FAIL'ed
+Measurement "vin1_mag" FAIL'ed
+Measurement "vo1_mag" FAIL'ed
+Measurement "ii1_mag" FAIL'ed
+Measurement "zin1_mag" FAIL'ed
+Measurement "av1_mag" FAIL'ed
+Measurement "theta_n" FAIL'ed
+Measurement "theta_p" FAIL'ed
+Measurement "theta_overlap" FAIL'ed
+Measurement "theta_dead" FAIL'ed
+Measurement "in_p0" FAIL'ed
+Measurement "in_p1" FAIL'ed
+Measurement "in_p2" FAIL'ed
+Measurement "din_p" FAIL'ed
+Measurement "out_p0" FAIL'ed
+Measurement "out_p1" FAIL'ed
+Measurement "out_p2" FAIL'ed
+Measurement "dout_p" FAIL'ed
+Measurement "g_p" FAIL'ed
+Measurement "in_n0" FAIL'ed
+Measurement "in_n1" FAIL'ed
+Measurement "in_n2" FAIL'ed
+Measurement "din_n" FAIL'ed
+Measurement "out_n0" FAIL'ed
+Measurement "out_n1" FAIL'ed
+Measurement "out_n2" FAIL'ed
+Measurement "dout_n" FAIL'ed
+Measurement "g_n" FAIL'ed
+Fourier components of  V(out)
+N-Period=5
+DC component:-1.74493e-08
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+03	 1.374e+00	 1.000e+00	   88.36°	    0.00°
+    2   	 2.000e+03	 2.333e-04	 1.698e-04	  175.11°	   86.75°
+    3   	 3.000e+03	 1.414e-02	 1.028e-02	   86.30°	   -2.06°
+    4   	 4.000e+03	 4.500e-05	 3.274e-05	  175.35°	   86.99°
+    5   	 5.000e+03	 8.996e-04	 6.546e-04	  -92.23°	 -180.60°
+    6   	 6.000e+03	 3.058e-05	 2.225e-05	   -7.73°	  -96.10°
+    7   	 7.000e+03	 4.908e-05	 3.571e-05	 -116.06°	 -204.43°
+    8   	 8.000e+03	 5.257e-07	 3.825e-07	  -42.91°	 -131.27°
+    9   	 9.000e+03	 6.484e-05	 4.718e-05	 -101.68°	 -190.04°
+   10   	 1.000e+04	 1.600e-06	 1.164e-06	  164.56°	   76.20°
+Partial Harmonic Distortion: 1.030717%
+Total Harmonic Distortion:   1.030717%
+
